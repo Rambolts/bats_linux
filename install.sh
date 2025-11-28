@@ -8,31 +8,33 @@ echo
 BATS_DIR="$HOME/.bats"
 
 # ----------------------------------------
-# 1. Criar/zerar diretório ~/.bats
+# 1. Garantir que ~/.bats é um diretório real
 # ----------------------------------------
-if [ -d "$BATS_DIR" ]; then
-    echo "📁 Diretório ~/.bats já existe. Atualizando..."
-else
+if [ -L "$BATS_DIR" ]; then
+    echo "⚠️ Removendo link simbólico incorreto ~/.bats..."
+    rm "$BATS_DIR"
+fi
+
+if [ ! -d "$BATS_DIR" ]; then
     echo "📁 Criando diretório ~/.bats..."
     mkdir -p "$BATS_DIR"
+else
+    echo "📁 Diretório ~/.bats já existe. Atualizando..."
 fi
 
 # ----------------------------------------
-# 2. Copiar scripts do repo
+# 2. Copiar scripts do repositório de forma segura
 # ----------------------------------------
 echo
 echo "📥 Copiando scripts para ~/.bats..."
 
 if [ -d "./scripts" ]; then
-    # Repositório organizado com pasta scripts/
-    cp -r ./scripts/* "$BATS_DIR"
+    cp -u ./scripts/* "$BATS_DIR"
 else
-    # Repositório direto na raiz
-    cp -r ./* "$BATS_DIR" 2>/dev/null
+    echo "❌ ERRO: Pasta ./scripts não encontrada."
+    echo "Coloque seus scripts dentro de /scripts no repositório."
+    exit 1
 fi
-
-# Remover arquivos indesejados
-rm -f "$BATS_DIR"/README.md "$BATS_DIR"/install.sh "$BATS_DIR"/install "$BATS_DIR"/*.md 2>/dev/null
 
 chmod +x "$BATS_DIR"/*
 
@@ -40,7 +42,7 @@ echo "✔ Scripts instalados."
 echo
 
 # ----------------------------------------
-# 3. Detectar qual arquivo de shell usar
+# 3. Detectar shell
 # ----------------------------------------
 if [[ "$SHELL" == *"zsh"* ]]; then
     RC_FILE="$HOME/.zshrc"
@@ -55,30 +57,28 @@ echo "📄 Arquivo de configuração: $RC_FILE"
 echo
 
 # ----------------------------------------
-# 4. Fazer backup do arquivo de configuração
+# 4. Backup do arquivo de configuração
 # ----------------------------------------
 cp "$RC_FILE" "$RC_FILE.bak_$(date +%Y%m%d_%H%M%S)"
-echo "🛡 Backup criado em: $RC_FILE.bak_*"
+echo "🛡 Backup criado."
 echo
 
 # ----------------------------------------
-# 5. Inserir PATH e alias de forma idempotente
+# 5. Adicionar PATH e alias sem duplicação
 # ----------------------------------------
 
-# PATH
 if ! grep -q 'export PATH="$HOME/.bats:$PATH"' "$RC_FILE"; then
     echo 'export PATH="$HOME/.bats:$PATH"' >> "$RC_FILE"
-    echo "✔ PATH atualizado com ~/.bats"
+    echo "✔ PATH configurado"
 else
-    echo "↪ PATH já configurado anteriormente"
+    echo "↪ PATH já existia"
 fi
 
-# alias venv
 if ! grep -q 'alias venv="source ~/.bats/venv"' "$RC_FILE"; then
     echo 'alias venv="source ~/.bats/venv"' >> "$RC_FILE"
     echo "✔ alias venv configurado"
 else
-    echo "↪ alias venv já existe"
+    echo "↪ alias venv já existia"
 fi
 
 echo
@@ -86,7 +86,7 @@ echo
 # ----------------------------------------
 # 6. Recarregar shell
 # ----------------------------------------
-echo "🔄 Recarregando $SHELL_NAME..."
+echo "🔄 Recarregando configuração..."
 source "$RC_FILE"
 
 echo
@@ -99,5 +99,5 @@ echo
 echo "👉 Para verificar ativação:"
 echo "   echo \$VIRTUAL_ENV"
 echo
-echo "🐧 bats_linux está pronto para uso!"
+echo "🐧 bats_linux pronto para uso!"
 echo
