@@ -60,9 +60,9 @@ O install.sh realiza os seguintes passos:
 
 4. Cria o alias global:
     
-    ```bash
-    alias venv="source ~/.bats/venv"
-    ```
+```bash
+alias venv="source ~/.bats/venv"
+```
 
 5. Recarrega automaticamente o shell.
 
@@ -76,9 +76,9 @@ O install.sh realiza os seguintes passos:
 
 ### Ativar ambiente Python da pasta atual
 
-    ```bash
-    venv
-    ```
+```bash
+venv
+```
 
 * Se outro ambiente estiver ativo → ele é substituído
 * Se .venv existir → é ativado
@@ -87,9 +87,9 @@ O install.sh realiza os seguintes passos:
 
 ### Criar ambiente Python + instalar requisitos
 
-    ```bash
-    setupy
-    ```
+```bash
+setupy
+```
 
 * Cria .venv
 * Instala pip atualizado
