@@ -1,0 +1,36 @@
+#!/bin/bash
+
+# Funções visuais
+error()  { echo -e "\e[7;31m$1\e[0m"; }
+warn()   { echo -e "\e[7;33m$1\e[0m"; }
+info()   { echo -e "\e[7;32m$1\e[0m"; }
+
+argFile="$1"
+
+clear
+
+if [ -d "venv" ]; then
+    info "venv already exists"
+    source venv/bin/activate
+else
+    info "creating virtual environment"
+    python3 -m venv venv
+
+    echo
+    info "activating virtual environment"
+    source venv/bin/activate
+
+    echo
+    info "upgrading pip"
+    pip install --upgrade pip
+fi
+
+echo
+info "installing requirements"
+
+if [ -f "requirements.txt" ]; then
+    pip install -r requirements.txt
+else
+    warn "'requirements.txt' not found"
+fi
+

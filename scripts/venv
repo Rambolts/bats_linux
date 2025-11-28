@@ -1,0 +1,36 @@
+#!/bin/bash
+
+# Funções visuais
+error()  { echo -e "\e[7;31m$1\e[0m"; }
+warn()   { echo -e "\e[7;33m$1\e[0m"; }
+info()   { echo -e "\e[7;32m$1\e[0m"; }
+
+# Se há ambiente ativo, apenas informa (não tenta desativar)
+if [[ -n "$VIRTUAL_ENV" ]]; then
+    warn "Virtualenv ativo detectado: $VIRTUAL_ENV"
+    warn "Substituindo pelo ambiente da pasta atual..."
+fi
+
+# Verifica se existe .venv na pasta atual
+if [[ -d ".venv" ]]; then
+    info "Ativando ambiente virtual .venv"
+    source .venv/bin/activate
+
+    if [[ $? -ne 0 ]]; then
+        error "Erro ao ativar o ambiente virtual"
+        exit 1
+    fi
+
+    info "Ambiente ativo com sucesso."
+
+else
+    error "Ambiente .venv não encontrado"
+    warn  "Executando setupy..."
+    setupy
+fi
+
+if [[ -n "$VIRTUAL_ENV" ]]; then
+    echo -e "\e[7;32mAmbiente ativo: $VIRTUAL_ENV\e[0m"
+else
+    echo -e "\e[7;31mFalha ao ativar ambiente.\e[0m"
+fi
