@@ -35,7 +35,7 @@ Todos os arquivos dentro de `~/.bats` são executáveis e ficam disponíveis com
 Execute o script automático:
 
 ```bash
-curl -s https://github.com/Rambolts/bats_linux/main/install.sh | bash
+curl -s https://raw.githubusercontent.com/Rambolts/bats_linux/main/install.sh | bash
 ```
 
 Ou clone manualmente:

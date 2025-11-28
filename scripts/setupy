@@ -14,7 +14,7 @@ if [ -d "venv" ]; then
     source venv/bin/activate
 else
     info "creating virtual environment"
-    python3 -m venv venv
+    python3 -m venv .venv
 
     echo
     info "activating virtual environment"
